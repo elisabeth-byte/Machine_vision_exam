@@ -3,12 +3,38 @@
 import random
 import matplotlib.pyplot as plt
 from datasets import load_dataset
+import os
+import pandas as pd
 
 def load_pet_dataset():
     train_ds = load_dataset("timm/oxford-iiit-pet", split="train")
     test_ds = load_dataset("timm/oxford-iiit-pet", split="test")
 
     return train_ds, test_ds
+
+os.makedirs("results", exist_ok=True)
+
+# After forgetting to plot Loss, chose to save all future data from resnet and mobilenet
+def save_training_results(name, train_losses, val_losses,
+                          train_accuracies, val_accuracies,
+                          test_accuracy):
+
+    results = pd.DataFrame({
+        "epoch": range(1, len(train_losses) + 1),
+        "train_loss": train_losses,
+        "val_loss": val_losses,
+        "train_accuracy": train_accuracies,
+        "val_accuracy": val_accuracies
+    })
+
+    results.to_csv(
+        f"results/{name}_results.csv",
+        index=False
+    )
+
+    with open(f"results/{name}_test_accuracy.txt", "w") as f:
+        f.write(f"Test Accuracy: {test_accuracy:.2f}%")
+
 
 if __name__ == "__main__":
     ds = load_dataset("timm/oxford-iiit-pet", split="train")
