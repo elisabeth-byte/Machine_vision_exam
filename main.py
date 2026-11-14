@@ -267,7 +267,7 @@ if __name__ == "__main__":
     n = len(res["train_losses"])
     plot_loss(res["train_losses"], res["val_losses"], n, res["name"])
     plot_accuracy(res["train_accs"], res["val_accs"], n, res["name"])
-
+    '''
     # ---- ResNet18 ----
     '''
     model = resnet18(weights=ResNet18_Weights.DEFAULT)
@@ -283,10 +283,10 @@ if __name__ == "__main__":
     n = len(res["train_losses"])
     plot_loss(res["train_losses"], res["val_losses"], n, res["name"])
     plot_accuracy(res["train_accs"], res["val_accs"], n, res["name"])
-
+    '''
     # ---- MobileNetV3-Large ----
 
-    '''
+
     model = mobilenet_v3_large(weights=MobileNet_V3_Large_Weights.DEFAULT)
     model.classifier[3] = nn.Linear(model.classifier[3].in_features, num_classes)
 
@@ -300,4 +300,4 @@ if __name__ == "__main__":
     n = len(res["train_losses"])
     plot_loss(res["train_losses"], res["val_losses"], n, res["name"])
     plot_accuracy(res["train_accs"], res["val_accs"], n, res["name"])
-    '''
+    

@@ -1,6 +1,8 @@
 import torch
 import numpy as np
-
+from load_data import load_pet_dataset
+import matplotlib.pyplot as plt
+import torchvision.transforms as transforms
 
 class Cutout:
     """Setter en tilfeldig firkant til 0 i bildet (tensor C x H x W)."""
@@ -36,3 +38,48 @@ class EarlyStopping:
             self.counter += 1
             if self.counter >= self.patience:
                 self.early_stop = True
+
+
+## VISUALIZING THE AUGMENTATIONS
+mean, std = [0.485, 0.456, 0.406], [0.229, 0.224, 0.225]
+
+augment = transforms.Compose([
+    transforms.RandomResizedCrop(224, scale=(0.7, 1.0)),
+    transforms.RandomHorizontalFlip(),
+    transforms.RandomRotation(15),
+    transforms.ColorJitter(brightness=0.2, contrast=0.2, saturation=0.2),
+    transforms.ToTensor(),
+    transforms.Normalize(mean, std),
+    Cutout(size=56),
+])
+
+def denormalize(img):
+    # undo Normalize so the image can be displayed
+    m = torch.tensor(mean).view(3, 1, 1)
+    s = torch.tensor(std).view(3, 1, 1)
+    return (img * s + m).clamp(0, 1).permute(1, 2, 0).numpy()
+
+if __name__ == "__main__":
+    train_ds, _ = load_pet_dataset()
+    label_feature = train_ds.features["label"]
+
+    indices = [0, 400, 1200, 2000]   # change to show other breeds
+    n_aug = 4
+
+    fig, axes = plt.subplots(len(indices), n_aug + 1, figsize=(3 * (n_aug + 1), 3 * len(indices)))
+    for row, idx in enumerate(indices):
+        ex = train_ds[idx]
+        original = ex["image"].convert("RGB")
+
+        axes[row, 0].imshow(original)
+        axes[row, 0].set_title(f"Original\n{label_feature.int2str(ex['label'])}", fontsize=9)
+        axes[row, 0].axis("off")
+
+        for col in range(1, n_aug + 1):
+            axes[row, col].imshow(denormalize(augment(original)))
+            axes[row, col].set_title(f"Augmented {col}", fontsize=9)
+            axes[row, col].axis("off")
+
+    plt.tight_layout()
+    plt.savefig("augmentation_examples.png", dpi=200)
+    plt.show()
