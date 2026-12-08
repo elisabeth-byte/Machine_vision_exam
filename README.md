@@ -1,4 +1,4 @@
-# Pet Breed Classification with CNNs – Machine Vision (AUT-2802)
+# Pet Breed Classification with Deep Learning Networks – Machine Vision (AUT-2802)
 
 Code for the experiments in the report: AlexNet, ResNet18 and MobileNetV3-Large
 on the 37-class Oxford-IIIT Pet dataset. This repository covers tasks b) and c).
