@@ -1,10 +1,12 @@
-##  install Hugging Face’s datasets library.
-
 import random
 import matplotlib.pyplot as plt
 from datasets import load_dataset
 import os
 import pandas as pd
+
+"""Loading of the Oxford-IIIT Pet dataset and saving of training results.
+
+The dataset is downloaded from Hugging Face"""
 
 def load_pet_dataset():
     train_ds = load_dataset("timm/oxford-iiit-pet", split="train")
@@ -14,11 +16,12 @@ def load_pet_dataset():
 
 os.makedirs("results", exist_ok=True)
 
-# After forgetting to plot Loss, chose to save all future data from resnet and mobilenet
+# After forgetting to plot Loss, I chose to save all future data from resnet and mobilenet
 def save_training_results(name, train_losses, val_losses,
                           train_accuracies, val_accuracies,
                           test_accuracy):
 
+#Saves per-epoch loss and accuracy to results/<name>_results.csv and the test accuracy to results/<name>_test_accuracy.txt.
     results = pd.DataFrame({
         "epoch": range(1, len(train_losses) + 1),
         "train_loss": train_losses,
@@ -43,9 +46,9 @@ if __name__ == "__main__":
     print(ds)
     ## the number of classes in the dataset
     print("Number of classes:", label_feature.num_classes)
-    ## randmly sample 8 images
+
+    # Show 8 random training images with their breed names
     indices = random.sample(range(len(ds)), 8)
-    ## 2 rows and 4 columns
     fig, axes = plt.subplots(2, 4, figsize=(14, 7))
     for ax, i in zip(axes.flat, indices):
         ex = ds[i]

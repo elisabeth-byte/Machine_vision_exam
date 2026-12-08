@@ -1,3 +1,10 @@
+"""Data augmentation tools for task c).
+
+Contains the Cutout augmentation and the EarlyStopping helper used in
+main.py. When run directly, it plots a few training images together with
+randomly augmented versions (Figure in the report).
+"""
+
 import torch
 import numpy as np
 from load_data import load_pet_dataset
@@ -5,7 +12,7 @@ import matplotlib.pyplot as plt
 import torchvision.transforms as transforms
 
 class Cutout:
-    """Setter en tilfeldig firkant til 0 i bildet (tensor C x H x W)."""
+    """Sets a random square to 0 in a tensor image (C x H x W)."""
     def __init__(self, size=56):
         self.size = size
 
@@ -21,6 +28,7 @@ class Cutout:
 
 
 class EarlyStopping:
+    """Stops training when the validation loss stops improving."""
     def __init__(self, patience, delta, path="checkpoint.pth"):
         self.patience = patience
         self.delta = delta
@@ -40,7 +48,8 @@ class EarlyStopping:
                 self.early_stop = True
 
 
-## VISUALIZING THE AUGMENTATIONS
+# ---- Visualizing the augmentations (task c III) ----
+# Same pipeline as in main.py, repeated here so the script can run on its own.
 mean, std = [0.485, 0.456, 0.406], [0.229, 0.224, 0.225]
 
 augment = transforms.Compose([
@@ -66,6 +75,7 @@ if __name__ == "__main__":
     indices = [0, 400, 1200, 2000]   # change to show other breeds
     n_aug = 4
 
+    # One row per image: original in the first column, augmented versions after
     fig, axes = plt.subplots(len(indices), n_aug + 1, figsize=(3 * (n_aug + 1), 3 * len(indices)))
     for row, idx in enumerate(indices):
         ex = train_ds[idx]

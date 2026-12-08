@@ -23,7 +23,14 @@ class PetDataset(Dataset):
         ex = self.ds[idx]
         return self.transform(ex["image"].convert("RGB")), ex["label"]
 
-#Trains and validates a model, then tests it with the best weights
+
+"""Trains and validates a model, then evaluates the best weights on the test set.
+
+   Without early stopping (task b), the checkpoint with the highest validation
+   accuracy is saved. With early stopping (task c), the checkpoint with the
+   lowest validation loss is saved, and training stops after `patience` epochs
+   without improvement.
+   """
 def run_experiment(model, train_loader, val_loader, test_loader, num_epochs, lr=1e-4,
                    weight_decay=0.0, patience=None, delta=1e-4, name="run"):
     model = model.to(device)
@@ -138,9 +145,11 @@ if __name__ == "__main__":
     num_epochs = 10
     results = {}
 
+# Each experiment is wrapped in ''' ... ''' so that only one runs at a time.
+# Remove the quotes around the block you want to run.
     #TASK B) DEFAULT VS RANDOM
     '''
-    # ---- Modell: AlexNet med default weights ----
+    # ---- Model: AlexNet with default weights ----
     model = alexnet(weights=weights)
     model.classifier[6] = nn.Linear(model.classifier[6].in_features, num_classes)
 

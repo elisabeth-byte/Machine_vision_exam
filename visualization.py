@@ -1,5 +1,7 @@
 import matplotlib.pyplot as plt
 
+#Plotting functions for training and validation curves.
+
 def plot_loss(train_losses, val_losses, num_epochs, name):
     plt.figure(figsize=(8, 4))
     plt.plot(range(1, num_epochs + 1), train_losses, label='Training Loss')
